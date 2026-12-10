@@ -260,6 +260,25 @@
             $alleen_blokken_value .= $extra_blocks ? ' + extra: ' . esc_html(implode(', ', $extra_blocks)) : '';
         }
         $html .= mkbase_diagnostics_status_row('Alleen thema-blokken', $alleen_blokken_value);
+        // Live bewerken: aan/uit, en of alles er is wat de builder nodig heeft (inc/builder/acf.php)
+        $builder_ingesteld = function_exists('mkbase_builder_ingesteld') && mkbase_builder_ingesteld();
+        $builder_problemen = function_exists('mkbase_builder_problemen') ? mkbase_builder_problemen() : [];
+        $builder_waarde    = mkbase_diagnostics_toggle(function_exists('mkbase_builder_actief') && mkbase_builder_actief());
+        if ($builder_ingesteld && $builder_problemen) {
+            $builder_waarde .= ' ' . mkbase_diagnostics_badge(false, 'staat aan, maar werkt niet') . ' ' . esc_html(implode(' ', $builder_problemen));
+        }
+        $html .= mkbase_diagnostics_status_row('Live bewerken', $builder_waarde);
+        if (function_exists('mkbase_builder_nieuwer_dan_getest')) {
+            $nieuwer = mkbase_builder_nieuwer_dan_getest();
+            $getest  = [];
+            foreach (MKBASE_BUILDER_GETEST as $naam => $versie) $getest[] = esc_html($naam . ' ' . $versie);
+            $waarde = $nieuwer ? mkbase_diagnostics_badge(false, 'nieuwere versie') : mkbase_diagnostics_badge(true, 'in orde');
+            $waarde .= ' ' . implode(', ', $getest);
+            foreach ($nieuwer as $naam => $v) {
+                $waarde .= '<br>' . esc_html(sprintf('%s %s op deze site, getest t/m %s: test Live bewerken voordat je het gebruikt.', $naam, $v[0], $v[1]));
+            }
+            $html .= mkbase_diagnostics_status_row('Live bewerken getest met', $waarde);
+        }
         $html .= mkbase_diagnostics_status_row('Paginastructuur vergrendeld', mkbase_diagnostics_toggle(function_exists('get_field') && get_field('volgorde_vergrendeld', 'option')));
         $html .= mkbase_diagnostics_status_row('Bestandseditor (Mediakanjers)', mkbase_diagnostics_toggle(function_exists('get_field') && get_field('bestandseditor_mediakanjers', 'option')));
 

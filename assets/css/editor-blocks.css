@@ -126,53 +126,209 @@
     to   { opacity: 1; transform: translateY(0); }
 }
 
-/* ── Tekst- en textarea-velden ─────────────────────────────── */
-.acf-block-form-modal .acf-input input[type="text"],
-.acf-block-form-modal .acf-input input[type="url"],
-.acf-block-form-modal .acf-input input[type="number"],
-.acf-block-form-modal .acf-input textarea {
-    border-radius: 8px;
-    border-color: var(--mk-border);
-    padding: 7px 10px;
-    font-size: 13px;
+/* ── Invoervelden: tekst, getal, link, textarea en dropdown ──
+   Volledig vastgelegd (rand, hoogte, breedte), zodat de opmaak van de
+   website of de browser er op de pagina (Live bewerken) niet doorheen
+   lekt. Zelfde maten in de blokeditor en op de website. */
+.acf-block-form-modal .acf-field .acf-input :is(input[type="text"], input[type="url"], input[type="email"], input[type="number"], input[type="search"], input[type="password"], input[type="tel"], input[type="date"], input[type="time"], textarea, select) {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-height: 40px;
+    margin: 0;
+    padding: 8px 12px;
+    border: 1px solid #D5DDE8;
+    border-radius: 10px;
+    background-color: #FFFFFF;
+    box-shadow: 0 1px 2px rgba(15, 27, 45, 0.04);
+    color: #0F1B2D;
+    font: 500 13.5px/1.4 'Inter', -apple-system, 'Segoe UI', sans-serif;
+    outline: none;
     transition: border-color 0.15s, box-shadow 0.15s;
 }
 
-.acf-block-form-modal .acf-input input[type="text"]:focus,
-.acf-block-form-modal .acf-input input[type="url"]:focus,
-.acf-block-form-modal .acf-input input[type="number"]:focus,
-.acf-block-form-modal .acf-input textarea:focus {
-    border-color: var(--mk-accent-1);
-    box-shadow: 0 0 0 3px var(--mk-accent-soft);
-    outline: none;
+.acf-block-form-modal .acf-field .acf-input textarea { min-height: 90px; padding: 10px 12px; font-weight: 400; line-height: 1.6; }
+.acf-block-form-modal .acf-field .acf-input input[type="number"] { max-width: 160px; }
+.acf-block-form-modal .acf-field .acf-input :is(input, textarea)::placeholder { color: #8A97A8; font-weight: 400; opacity: 1; }
+
+.acf-block-form-modal .acf-field .acf-input :is(input[type="text"], input[type="url"], input[type="email"], input[type="number"], input[type="search"], input[type="password"], input[type="tel"], input[type="date"], input[type="time"], textarea, select):hover {
+    border-color: #A9B8CB;
 }
 
-/* ── Dropdowns (select) ───────────────────────────────────── */
-.acf-block-form-modal .acf-input select {
+.acf-block-form-modal .acf-field .acf-input :is(input[type="text"], input[type="url"], input[type="email"], input[type="number"], input[type="search"], input[type="password"], input[type="tel"], input[type="date"], input[type="time"], textarea, select):focus {
+    border-color: var(--mk-accent-1);
+    box-shadow: 0 0 0 3px rgba(11, 111, 184, 0.15);
+}
+
+.acf-block-form-modal .acf-field .acf-input select {
     appearance: none;
-    border-radius: 8px;
-    border-color: var(--mk-border);
-    background-color: #fff;
+    padding-right: 36px;
     background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%230B6FB8' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
-    background-position: right 12px center;
+    background-position: right 14px center;
     background-size: 10px 6px;
-    padding: 7px 32px 7px 10px;
-    font-size: 13px;
-    font-weight: 500;
+    cursor: pointer;
+}
+
+/* Voor- en achtervoegsel (bijv. "px") sluit aan op het veld */
+.acf-block-form-modal .acf-field .acf-input-prepend,
+.acf-block-form-modal .acf-field .acf-input-append {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    box-sizing: border-box;
+    border-color: #D5DDE8;
+    background: #F4F7FB;
+    color: #56667A;
+    font-size: 12.5px;
+}
+.acf-block-form-modal .acf-field .acf-input-append { border-radius: 0 10px 10px 0; }
+.acf-block-form-modal .acf-field .acf-input-prepend { border-radius: 10px 0 0 10px; }
+
+/* ── Zoeken en kiezen (select2: berichten, pagina's, meerdere keuzes) ── */
+.acf-block-form-modal .acf-field .select2-container { width: 100% !important; }
+
+.acf-block-form-modal .acf-field .select2-container--default :is(.select2-selection--single, .select2-selection--multiple) {
+    box-sizing: border-box;
+    min-height: 40px;
+    border: 1px solid #D5DDE8;
+    border-radius: 10px;
+    background: #FFFFFF;
+    box-shadow: 0 1px 2px rgba(15, 27, 45, 0.04);
     cursor: pointer;
     transition: border-color 0.15s, box-shadow 0.15s;
 }
 
-.acf-block-form-modal .acf-input select:hover {
+.acf-block-form-modal .acf-field .select2-container--default :is(.select2-selection--single, .select2-selection--multiple):hover { border-color: #A9B8CB; }
+
+.acf-block-form-modal .acf-field .select2-container--default:is(.select2-container--focus, .select2-container--open) :is(.select2-selection--single, .select2-selection--multiple) {
     border-color: var(--mk-accent-1);
+    box-shadow: 0 0 0 3px rgba(11, 111, 184, 0.15);
 }
 
-.acf-block-form-modal .acf-input select:focus {
-    border-color: var(--mk-accent-1);
-    box-shadow: 0 0 0 3px var(--mk-accent-soft);
-    outline: none;
+.acf-block-form-modal .acf-field .select2-container--default .select2-selection--single .select2-selection__rendered {
+    padding: 0 36px 0 12px;
+    color: #0F1B2D;
+    font: 500 13.5px/38px 'Inter', -apple-system, 'Segoe UI', sans-serif;
 }
+
+.acf-block-form-modal .acf-field .select2-container--default .select2-selection--single .select2-selection__arrow {
+    top: 0;
+    right: 8px;
+    height: 38px;
+}
+.acf-block-form-modal .acf-field .select2-container--default .select2-selection--single .select2-selection__arrow b {
+    width: 10px;
+    height: 6px;
+    margin: -3px 0 0 -5px;
+    border: 0;
+    background: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%230B6FB8' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / 10px 6px;
+}
+
+.acf-block-form-modal .acf-field .select2-container--default .select2-selection--multiple { padding: 3px 6px; }
+.acf-block-form-modal .acf-field .select2-container--default .select2-selection--multiple .select2-selection__rendered { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 0; padding: 0; }
+.acf-block-form-modal .acf-field .select2-container--default .select2-selection--multiple .select2-selection__choice {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 2px 0;
+    padding: 4px 10px 4px 8px;
+    border: 0;
+    border-radius: 8px;
+    background: #E7F1FB;
+    color: #075A98;
+    font: 600 12.5px/1.3 'Inter', sans-serif;
+}
+.acf-block-form-modal .acf-field .select2-container--default .select2-selection--multiple .select2-selection__choice__remove {
+    position: static;
+    order: 2;
+    margin: 0;
+    padding: 0 2px;
+    border: 0;
+    background: none;
+    color: #075A98;
+    font-size: 15px;
+    line-height: 1;
+}
+.acf-block-form-modal .acf-field .select2-container--default .select2-selection--multiple .select2-selection__choice__remove:hover { color: #C81E3A; background: none; }
+.acf-block-form-modal .acf-field .select2-container--default .select2-selection__placeholder,
+.acf-block-form-modal .acf-field .select2-search__field::placeholder { color: #8A97A8; font-weight: 400; }
+.acf-block-form-modal .acf-field .select2-container .select2-search--inline .select2-search__field,
+.acf-block-form-modal .acf-field .select2-container .select2-search--inline .select2-search__field:focus {
+    min-height: 0;
+    height: 30px;
+    margin: 0 0 0 6px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    font: 400 13.5px/30px 'Inter', -apple-system, 'Segoe UI', sans-serif;
+}
+
+/* Uitklaplijst van select2 hangt los aan de body: herkenbaar aan .-acf */
+.select2-container.-acf .select2-dropdown {
+    overflow: hidden;
+    border: 1px solid #D5DDE8;
+    border-radius: 12px;
+    box-shadow: 0 16px 40px rgba(15, 27, 45, 0.16);
+    font: 500 13.5px/1.4 'Inter', -apple-system, 'Segoe UI', sans-serif;
+}
+.select2-container.-acf .select2-dropdown--below { margin-top: 4px; }
+.select2-container.-acf .select2-dropdown--above { margin-top: -4px; }
+.select2-container.-acf .select2-search--dropdown { padding: 8px; }
+.select2-container.-acf .select2-search--dropdown .select2-search__field { min-height: 36px; padding: 6px 10px; border: 1px solid #D5DDE8; border-radius: 8px; outline: none; }
+.select2-container.-acf .select2-search--dropdown .select2-search__field:focus { border-color: #0B6FB8; box-shadow: 0 0 0 3px rgba(11, 111, 184, 0.15); }
+.select2-container.-acf .select2-results__options { padding: 4px; }
+.select2-container.-acf .select2-results__option { margin: 1px 0; padding: 8px 10px; border-radius: 8px; color: #0F1B2D; }
+.select2-container.-acf .select2-results__option--highlighted[aria-selected],
+.select2-container.-acf .select2-results__option--highlighted { background: #E7F1FB; color: #075A98; }
+.select2-container.-acf .select2-results__option[aria-selected="true"],
+.select2-container.-acf .select2-results__option--selected { background: none; color: #0B6FB8; font-weight: 700; }
+.select2-container.-acf .select2-results__group { padding: 8px 10px 4px; color: #56667A; font-size: 11px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
+
+/* ── Vinkjes en keuzerondjes ───────────────────────────────── */
+.acf-block-form-modal .acf-field input[type="checkbox"]:not(.acf-switch-input),
+.acf-block-form-modal .acf-field input[type="radio"] {
+    appearance: none;
+    flex: none;
+    position: relative;
+    width: 18px;
+    height: 18px;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: 1.5px solid #A9B8CB;
+    border-radius: 5px;
+    background: #FFFFFF;
+    box-shadow: none;
+    vertical-align: -4px;
+    cursor: pointer;
+    transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+.acf-block-form-modal .acf-field input[type="radio"] { border-radius: 50%; }
+.acf-block-form-modal .acf-field :is(input[type="checkbox"]:not(.acf-switch-input), input[type="radio"])::before { content: none; }
+.acf-block-form-modal .acf-field :is(input[type="checkbox"]:not(.acf-switch-input), input[type="radio"]):hover { border-color: #0B6FB8; }
+.acf-block-form-modal .acf-field :is(input[type="checkbox"]:not(.acf-switch-input), input[type="radio"]):focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(11, 111, 184, 0.2); }
+.acf-block-form-modal .acf-field input[type="checkbox"]:not(.acf-switch-input):checked {
+    border-color: #0B6FB8;
+    background: #0B6FB8 url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='10' viewBox='0 0 12 10'%3E%3Cpath d='M1.5 5.2l3 3L10.5 1.8' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / 11px 9px;
+}
+.acf-block-form-modal .acf-field input[type="radio"]:checked { border-color: #0B6FB8; background: #FFFFFF; box-shadow: inset 0 0 0 4px #0B6FB8; }
+
+/* Een los vinkje met tekst (bijv. "Alles tonen") en keuzelijsten met rondjes */
+.acf-block-form-modal .acf-field .acf-true-false:not(:has(.acf-switch)) label,
+.acf-block-form-modal .acf-field .acf-radio-list:not(.acf-hl) li label,
+.acf-block-form-modal .acf-field .acf-radio-list.acf-hl li label {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #0F1B2D;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.acf-block-form-modal .acf-field .acf-radio-list li { margin: 0 14px 8px 0; }
+.acf-block-form-modal .acf-field .acf-radio-list li label.selected { color: #0B6FB8; }
 
 /* ── Button group (bijv. kolom-type, knopstijl) ──────────────── */
 .acf-block-form-modal .acf-button-group {
@@ -261,9 +417,39 @@
     box-shadow: 0 2px 8px rgba(11,111,184,0.35);
 }
 
-.acf-block-form-modal .acf-checkbox-list li label:has(input:checked) input[type="checkbox"] {
-    accent-color: #fff;
+.acf-block-form-modal .acf-field .acf-checkbox-list li label:has(input:checked) input[type="checkbox"] {
+    border-color: #FFFFFF;
+    background: #FFFFFF url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='10' viewBox='0 0 12 10'%3E%3Cpath d='M1.5 5.2l3 3L10.5 1.8' fill='none' stroke='%230B6FB8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / 11px 9px;
 }
+
+/* ── Kleurkiezer: staaltjes (Geen, huisstijl, Andere kleur) ── */
+.acf-block-form-modal .mk-kleurkeus { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 3px; }
+.acf-block-form-modal .mk-kleurkeus__staal {
+    position: relative;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 1px solid rgba(15, 27, 45, 0.18);
+    border-radius: 50%;
+    background: #FFFFFF;
+    cursor: pointer;
+    transition: transform 0.12s, box-shadow 0.12s;
+}
+.acf-block-form-modal .mk-kleurkeus__staal:hover { transform: scale(1.08); }
+.acf-block-form-modal .mk-kleurkeus__staal:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(11, 111, 184, 0.3); }
+.acf-block-form-modal .mk-kleurkeus__staal.is-actief { box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px #0B6FB8; }
+.acf-block-form-modal .mk-kleurkeus__staal--geen { background: linear-gradient(135deg, #FFFFFF 44%, #C81E3A 45%, #C81E3A 55%, #FFFFFF 56%); }
+.acf-block-form-modal .mk-kleurkeus__staal--eigen { background: conic-gradient(#f44, #fd4, #4d6, #4cf, #46f, #d4f, #f44); }
+.acf-block-form-modal .mk-kleurkeus__staal--eigen.is-actief { background: var(--mk-eigen, #fff); }
+.acf-block-form-modal .mk-kleurkeus__naam { display: block; margin-top: 7px; color: #56667A; font-size: 12px; }
+/* De gewone kiezer blijft voor "Andere kleur": alleen zichtbaar zolang hij open staat */
+.acf-block-form-modal .mk-kleurkeus__kiezer { position: relative; margin-top: 8px; }
+.acf-block-form-modal .mk-kleurkeus__kiezer:not(.wp-picker-active) { display: none; }
+.acf-block-form-modal .mk-kleurkeus__kiezer .wp-color-result { display: none !important; }
+
+/* Uitleg bovenin "Opmaak van deze kolom" */
+.acf-block-form-modal .mk-type-group__uitleg { flex: 0 0 100%; margin: -2px 0 10px; color: #56667A; font-size: 12.5px; line-height: 1.5; }
+.acf-block-form-modal .mk-type-group--kolom.is-closed > .mk-type-group__uitleg { display: none; }
 
 /* ── Repeater-rijen (Kolommen, Image Slider) ─────────────────── */
 .acf-block-form-modal .acf-repeater.-block > table,
@@ -928,3 +1114,6 @@
     max-width: none;
     width: 100%;
 }
+
+/* Velden die alleen Live bewerken instelt (bijv. de volgorde van de onderdelen in een kolom) */
+.acf-block-form-modal .acf-field.mk-veld-verborgen, .acf-fields > .acf-field.mk-veld-verborgen, .acf-field.mk-veld-verborgen { display: none !important; }

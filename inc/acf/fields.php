@@ -22,6 +22,32 @@
         return false;
     }
 
+    // Vier keuzevelden voor de ruimte per kant: {$naam}_boven, _onder, _links, _rechts
+    function mkbase_ruimte_velden($key, $naam, $uitleg) {
+        $velden = [];
+        foreach (['boven' => 'Ruimte boven', 'onder' => 'Ruimte onder', 'links' => 'Ruimte links', 'rechts' => 'Ruimte rechts'] as $kant => $label) {
+            $velden[] = array(
+                'key'           => $key . '_' . $kant,
+                'label'         => $label,
+                'name'          => $naam . '_' . $kant,
+                'type'          => 'select',
+                'instructions'  => $kant === 'boven' ? $uitleg : '',
+                'choices'       => array(
+                    ''        => 'Standaard',
+                    'geen'    => 'Geen',
+                    'klein'   => 'Klein',
+                    'normaal' => 'Normaal',
+                    'groot'   => 'Groot',
+                ),
+                'default_value' => '',
+                'allow_null'    => 0,
+                'ui'            => 0,
+                'wrapper'       => array('width' => '25'),
+            );
+        }
+        return $velden;
+    }
+
     add_action('acf/include_fields', function () {
         if (!function_exists('acf_add_local_field_group')) {
             return;
@@ -97,6 +123,8 @@
                 ),
         );
 
+        // Live bewerken staat sinds 1.8.0 op Website instellingen (ook voor redacteuren), zie daar.
+
         // Alleen zichtbaar voor het Mediakanjers-beheeraccount — voor iedereen anders
         // staat de bestandseditor altijd sowieso al uit (zie inc/setup.php).
         if (function_exists('mkbase_is_mediakanjers_admin') && mkbase_is_mediakanjers_admin()) {
@@ -146,7 +174,7 @@
         acf_add_local_field_group(array(
             'key' => 'group_mk_geavanceerd_editor',
             'title' => 'Editor',
-            'description' => 'Welke blokken redacteuren in de editor zien, en of de paginavolgorde vastligt.',
+            'description' => 'Welke blokken redacteuren in de editor zien en of de paginavolgorde vastligt. Live bewerken zet je aan of uit bij Website instellingen.',
             'menu_order' => 1,
             'fields' => array_slice($geavanceerd_fields, 4),
             'location' => $geavanceerd_location,
@@ -849,6 +877,41 @@
             'active' => true,
         ));
 
+        // Live bewerken (beta, sinds 1.8.0): aan/uit voor iedereen die Website instellingen mag
+        // aanpassen. Zelfde veld en optie als eerder op Geavanceerd, dus een opgeslagen keuze blijft.
+        acf_add_local_field_group(array(
+            'key' => 'group_mk_instellingen_live',
+            'title' => 'Live bewerken (beta)',
+            'description' => 'De pagina direct op de website aanpassen, met de knop Live bewerken linksonder.',
+            'menu_order' => 3,
+            'fields' => array(
+                array(
+                    'key' => 'field_mkbase_bewerken_op_pagina',
+                    'label' => 'Live bewerken op de website',
+                    'name' => 'bewerken_op_pagina',
+                    'type' => 'true_false',
+                    'instructions' => 'Aan: ingelogd staat linksonder de knop Live bewerken. Uit: de knop verdwijnt; de editor werkt gewoon.',
+                    'default_value' => 1,
+                    'ui' => 1,
+                    'ui_on_text' => 'Aan',
+                    'ui_off_text' => 'Uit',
+                    'wrapper' => array('class' => 'mk-schakel-rij'),
+                ),
+                array(
+                    'key' => 'field_mk_live_beta',
+                    'label' => '',
+                    'name' => '',
+                    'type' => 'message',
+                    'message' => '<div class="mk-beta-blok"><span class="mk-beta-blok__label">Beta</span><div class="mk-beta-blok__tekst"><strong>Nog in ontwikkeling</strong><p>Live bewerken werkt, maar we verbeteren het nog. Zie je een fout of heb je een idee? Laat het ons weten, het liefst met een schermafbeelding erbij (Windows: Windows-toets + Shift + S, Mac: Cmd + Shift + 4).</p><p class="mk-beta-blok__acties"><a class="mk-btn mk-btn--secondary" href="mailto:' . esc_attr(MKBASE_BUILDER_FEEDBACK) . '?subject=' . rawurlencode('Live bewerken (beta): feedback') . '">Feedback mailen</a><span>' . esc_html(MKBASE_BUILDER_FEEDBACK) . '</span></p></div></div>',
+                    'new_lines' => '',
+                    'esc_html' => 0,
+                    'wrapper' => array('class' => 'mk-beta-veld'),
+                ),
+            ),
+            'location' => $instellingen_location,
+            'active' => true,
+        ));
+
         /**
          * ====================================
          * BLOK: LOOP
@@ -1122,10 +1185,21 @@
                                 'knop'        => 'Knop',
                                 'icoon_tekst' => 'Icoon + tekst',
                                 'cijfer'      => 'Cijfer',
+                                'berichten'   => 'Berichten',
                             ),
                             'default_value' => array('tekst'),
                             'layout'        => 'horizontal',
                             'allow_custom'  => 0,
+                        ),
+                        // Eigen volgorde van de onderdelen (sinds 1.8.0), ingesteld door te slepen in
+                        // Live bewerken. Leeg = de vaste volgorde. Verborgen in het venster.
+                        array(
+                            'key'          => 'field_mk_kolom_volgorde',
+                            'label'        => 'Volgorde',
+                            'name'         => 'volgorde',
+                            'type'         => 'text',
+                            'instructions' => 'Volgorde van de onderdelen, ingesteld via Live bewerken.',
+                            'wrapper'      => array('class' => 'mk-veld-verborgen'),
                         ),
                         array(
                             'key'               => 'field_mk_kolom_titel_tekst',
@@ -1304,6 +1378,39 @@
                                 ),
                             ),
                         ),
+                        // Berichten in een kolom (sinds 1.8.0): de nieuwste berichten van een soort inhoud
+                        array(
+                            'key'               => 'field_mk_kolom_berichten_soort',
+                            'label'             => 'Soort inhoud',
+                            'name'              => 'berichten_soort',
+                            'type'              => 'select',
+                            'instructions'      => 'Van welke soort inhoud de nieuwste berichten getoond worden.',
+                            'choices'           => array('post' => 'Berichten'),
+                            'default_value'     => 'post',
+                            'allow_null'        => 0,
+                            'wrapper'           => array('width' => '50'),
+                            'conditional_logic' => array(
+                                array(
+                                    array('field' => 'field_mk_kolom_type', 'operator' => '==', 'value' => 'berichten'),
+                                ),
+                            ),
+                        ),
+                        array(
+                            'key'               => 'field_mk_kolom_berichten_aantal',
+                            'label'             => 'Aantal',
+                            'name'              => 'berichten_aantal',
+                            'type'              => 'number',
+                            'instructions'      => 'Hoeveel van de nieuwste berichten, onder elkaar.',
+                            'default_value'     => 1,
+                            'min'               => 1,
+                            'max'               => 6,
+                            'wrapper'           => array('width' => '50'),
+                            'conditional_logic' => array(
+                                array(
+                                    array('field' => 'field_mk_kolom_type', 'operator' => '==', 'value' => 'berichten'),
+                                ),
+                            ),
+                        ),
                         array(
                             'key'                   => 'field_mk_kolom_achtergrond',
                             'label'                 => 'Achtergrondkleur (dit item)',
@@ -1350,6 +1457,8 @@
                             'allow_null'    => 0,
                             'wrapper'       => array('width' => '50'),
                         ),
+                        // Ruimte per kant (sinds 1.8.0); Standaard = de padding hierboven
+                        ...mkbase_ruimte_velden('field_mk_kolom_ruimte', 'kolom_ruimte', 'Standaard = de padding hierboven.'),
                         array(
                             'key'           => 'field_mk_kolom_content_uitlijning',
                             'label'         => 'Verticale uitlijning content (dit item)',
@@ -1459,6 +1568,30 @@
 
         /**
          * ====================================
+         * RUIMTE (alle blokken, sinds 1.8.0)
+         * ====================================
+         * Ruimte boven, onder, links en rechts van elk blok. Standaard = zoals het thema het doet.
+         * Weergave: mkbase_ruimte_klassen() (inc/helpers/blocks.php).
+         */
+        acf_add_local_field_group(array(
+            'key'        => 'group_mk_ruimte',
+            'title'      => 'Ruimte',
+            'fields'     => mkbase_ruimte_velden('field_mk_ruimte', 'ruimte', 'Standaard = zoals het thema het doet.'),
+            'location'   => array(
+                array(
+                    array(
+                        'param'    => 'block',
+                        'operator' => '==',
+                        'value'    => 'all',
+                    ),
+                ),
+            ),
+            'menu_order' => 100,
+            'active'     => true,
+        ));
+
+        /**
+         * ====================================
          * 404
          * ====================================
          */
@@ -1509,7 +1642,8 @@
 
     });
 
-    add_filter('acf/load_field/key=field_mkbase_extra_zichtbare_blokken', function($field) {
+    // prepare_field: alleen als het formulier getoond wordt, niet bij elke get_field()
+    add_filter('acf/prepare_field/key=field_mkbase_extra_zichtbare_blokken', function($field) {
         $theme_blocks = function_exists('mkbase_theme_block_names') ? mkbase_theme_block_names() : [];
         $choices = [];
         foreach (WP_Block_Type_Registry::get_instance()->get_all_registered() as $name => $block_type) {
@@ -1520,6 +1654,17 @@
         $field['choices'] = $choices;
         return $field;
     });
+
+    add_filter('acf/load_field/key=field_mk_kolom_berichten_soort', 'mkbase_acf_post_type_keuzes');
+    function mkbase_acf_post_type_keuzes($field) {
+        $choices = [];
+        foreach (get_post_types(['public' => true], 'objects') as $pt) {
+            if ($pt->name === 'attachment' || $pt->name === 'page') continue;
+            $choices[$pt->name] = $pt->labels->name;
+        }
+        $field['choices'] = $choices ?: ['post' => 'Berichten'];
+        return $field;
+    }
 
     add_filter('acf/load_field/key=field_mk_loop_query_loop', function($field) {
         $post_types = get_post_types(['public' => true], 'objects');

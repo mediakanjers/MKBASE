@@ -20,6 +20,7 @@
         { type: 'knop',        label: 'Knop',                fields: ['knop', 'knop_stijl'] },
         { type: 'icoon_tekst', label: 'Icoon + tekst',       fields: ['icoon', 'icoon_tekst'] },
         { type: 'cijfer',      label: 'Cijfer',              fields: ['cijfer_waarde', 'cijfer_label'] },
+        { type: 'berichten',   label: 'Berichten',           fields: ['berichten_soort', 'berichten_aantal'] },
     ];
 
     // De altijd-zichtbare stijlvelden (niet gebonden aan een content-type) — samen
@@ -94,6 +95,7 @@
         var $label = $group.children('.mk-type-group__label');
         var $btn = $('<button type="button" class="mk-type-group__toggle" aria-expanded="false"></button>').text($label.text());
         $label.replaceWith($btn);
+        $btn.after('<p class="mk-type-group__uitleg">Geldt alleen voor deze kolom. Kies je hier niets, dan volgt de kolom de opmaak van het hele blok (tabblad Opmaak).</p>');
         $btn.on('click', function () {
             var open = $group.hasClass('is-closed');
             $group.toggleClass('is-closed', !open);
@@ -481,7 +483,10 @@
  * Zo raakt React nooit elementen kwijt die het zelf beheert.
  */
 (function ($) {
-    if (typeof acf === 'undefined' || !window.wp || !wp.data || !wp.blocks) return;
+    if (typeof acf === 'undefined') return;
+    // Ook gebruikt door Live bewerken op de website (venster met alle instellingen van een blok):
+    // daar is geen Gutenberg, en slaat dit script de onderdelen voor de blokeditor over.
+    var gutenberg = !!(window.wp && wp.data && wp.blocks);
     var cfg = window.mkEditor || {};
     var NO_FIELDS = ['mk/breadcrumbs']; // blokken zonder instellingen: geen knop Bewerken
 
@@ -499,7 +504,73 @@
         return args;
     });
 
+    // ── Zoeken en kiezen (select2): Nederlandse tekst in het lege veld ──
+    acf.add_filter('select2_args', function (args, $select) {
+        if (!$select || !$select.closest('.acf-block-form-modal').length) return args;
+        if (!args.placeholder || args.placeholder === 'Select' || args.placeholder === (acf.__ && acf.__('Select'))) {
+            args.placeholder = args.multiple ? 'Zoek en kies…' : 'Kies…';
+            // select2 geeft data-placeholder voorrang boven de opties
+            $select.attr('data-placeholder', args.placeholder).data('placeholder', args.placeholder);
+        }
+        return args;
+    });
+
+    // ── Kleurkiezer in het blokvenster: staaltjes i.p.v. "Select Color" ──
+    // Geen kleur, de huisstijlkleuren en Andere kleur (opent de gewone kiezer).
+    // De kiezer zelf blijft de bron van de waarde; de staaltjes zetten hem alleen.
+    function kleurNorm(c) { return String(c || '').trim().toLowerCase(); }
+
+    acf.addAction('new_field/type=color_picker', function (field) {
+        var $el = field.$el;
+        if (!$el.closest('.acf-block-form-modal').length || $el.find('.mk-kleurkeus').length) return;
+        var $hidden = field.$input ? field.$input() : $el.find('input[type="hidden"]').first();
+        var $tekst = $el.find('input.wp-color-picker').first();
+        var $wrap = $el.find('.wp-picker-container').first();
+        if (!$tekst.length || !$wrap.length) return;
+
+        var $keus = $('<div class="mk-kleurkeus" role="group"></div>');
+        $keus.append('<button type="button" class="mk-kleurkeus__staal mk-kleurkeus__staal--geen" data-kleur="" title="Geen kleur" aria-label="Geen kleur"></button>');
+        (cfg.palette || []).forEach(function (c) {
+            $keus.append($('<button type="button" class="mk-kleurkeus__staal"></button>')
+                .attr({ 'data-kleur': c, title: c, 'aria-label': c }).css('background', c));
+        });
+        $keus.append('<button type="button" class="mk-kleurkeus__staal mk-kleurkeus__staal--eigen" title="Andere kleur" aria-label="Andere kleur"></button>');
+        var $naam = $('<span class="mk-kleurkeus__naam"></span>');
+        $wrap.before($keus.add($naam));
+        $wrap.addClass('mk-kleurkeus__kiezer');
+
+        function bijwerken() {
+            var v = kleurNorm($hidden.val());
+            var bekend = false;
+            $keus.find('[data-kleur]').each(function () {
+                var raak = kleurNorm(this.getAttribute('data-kleur')) === v;
+                if (raak) bekend = true;
+                this.classList.toggle('is-actief', raak);
+                this.setAttribute('aria-pressed', raak ? 'true' : 'false');
+            });
+            var $eigen = $keus.find('.mk-kleurkeus__staal--eigen');
+            $eigen.toggleClass('is-actief', !!v && !bekend).css('--mk-eigen', v && !bekend ? v : '');
+            $naam.text(v ? (bekend ? 'Huisstijlkleur ' + v.toUpperCase() : 'Eigen kleur ' + v.toUpperCase()) : 'Geen kleur');
+        }
+
+        $keus.on('click', '[data-kleur]', function () {
+            var c = this.getAttribute('data-kleur');
+            if (c) $tekst.wpColorPicker('color', c);
+            else $el.find('.wp-picker-clear').trigger('click');
+            $hidden.val(c).trigger('change');
+            bijwerken();
+        });
+        // Na deze klik openen: anders sluit de kiezer meteen weer ("klik buiten de kiezer")
+        $keus.on('click', '.mk-kleurkeus__staal--eigen', function () {
+            setTimeout(function () { $wrap.find('.wp-color-result').trigger('click'); }, 0);
+        });
+        $hidden.on('change', bijwerken);
+        $tekst.on('change input', function () { setTimeout(bijwerken, 0); });
+        bijwerken();
+    });
+
     // ── "Bewerken" als tekst bij het potlood in de werkbalk ──
+    if (gutenberg) {
     var editLabel = (acf.__ && acf.__('Edit Block')) || 'Edit Block';
     var css = document.createElement('style');
     var sel = 'button[aria-label="' + editLabel.replace(/"/g, '\\"') + '"]';
@@ -517,6 +588,7 @@
         lastName = name;
         document.body.classList.toggle('mk-sel-geen-velden', NO_FIELDS.indexOf(name) > -1);
     });
+    }
 
     // ── Kop en onderbalk van het venster ─────────────────────
     function clickDone(done) {
@@ -529,7 +601,7 @@
     }
 
     function decorateModal(modal) {
-        if (modal.dataset.mkReady) return;
+        if (!gutenberg || modal.dataset.mkReady) return;
         var content = modal.querySelector('.components-modal__content');
         var header = content && content.querySelector('.components-modal__header');
         var done = header && header.querySelector('.components-button.is-primary');
@@ -680,7 +752,7 @@
             $fields.data('mkOt', true);
             $rooster.on('change', 'input', syncRoosters);
 
-            var block = wp.data.select('core/block-editor').getSelectedBlock();
+            var block = gutenberg && wp.data.select('core/block-editor').getSelectedBlock();
             if (block && block.name === 'mk/openingstijden' && $breedte.length) {
                 var clientId = block.clientId;
                 var $stijl = $('<div class="acf-field mk-bv-stijl"><div class="acf-label"><label>Stijl</label>' +
@@ -850,4 +922,44 @@
 
     document.addEventListener('DOMContentLoaded', function () { fixLinkFieldTargets(document); });
     fixLinkFieldTargets(document);
+})();
+
+/**
+ * Live bewerken (sinds 1.8.0): "… openen in de editor" opent de editor met
+ * &mk_blok=<nr>, het volgnummer van het blok in de pagina. Selecteert dat blok zodra de
+ * blokken geladen zijn, zodat je meteen bij het goede blok bent.
+ */
+(function () {
+    var match = /[?&]mk_blok=(\d+)/.exec(window.location.search);
+    if (!match || !window.wp || !wp.data) return;
+
+    var nr = parseInt(match[1], 10);
+    var start = Date.now();
+
+    function klaar() {
+        var editor = wp.data.select('core/editor');
+        if (editor && typeof editor.__unstableIsEditorReady === 'function' && !editor.__unstableIsEditorReady()) return false;
+        return !!wp.data.select('core/block-editor').getBlocks()[nr];
+    }
+
+    // Gutenberg zet de blokken tijdens het opstarten soms opnieuw neer, waarbij een selectie
+    // verdwijnt: daarom wachten tot de editor klaar is, en de selectie nog even bewaken
+    // (tot de gebruiker zelf iets anders kiest).
+    function selecteer() {
+        var be = wp.data.select('core/block-editor');
+        var doel = be.getBlocks()[nr];
+        if (!doel) return;
+        var gekozen = be.getSelectedBlockClientId();
+        if (gekozen && gekozen !== doel.clientId) return; // gebruiker koos al iets anders
+        if (!gekozen) wp.data.dispatch('core/block-editor').selectBlock(doel.clientId);
+        if (Date.now() - start < 4000) setTimeout(selecteer, 400);
+    }
+
+    var stop = wp.data.subscribe(function () {
+        if (Date.now() - start > 60000) return stop();
+        if (!klaar()) return;
+        stop();
+        start = Date.now();
+        setTimeout(selecteer, 100);
+    });
 })();
