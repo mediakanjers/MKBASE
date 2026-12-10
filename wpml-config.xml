@@ -30,6 +30,7 @@
         <custom-field action="copy">alleen_op_de_homepage</custom-field>
         <custom-field action="copy">alleen_thema_blokken</custom-field>
         <custom-field action="copy">extra_zichtbare_blokken</custom-field>
+        <custom-field action="copy">bewerken_op_pagina</custom-field>
         <custom-field action="copy">bestandseditor_mediakanjers</custom-field>
         <custom-field action="copy">volgorde_vergrendeld</custom-field>
 

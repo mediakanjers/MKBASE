@@ -26,19 +26,21 @@
     data-autoplay="<?php echo $autoplay ? 'true' : 'false'; ?>">
     <div class="image-slider__track swiper">
         <div class="swiper-wrapper">
-            <?php foreach ($slides as $slide):
+            <?php foreach ($slides as $i => $slide):
                 $afbeelding = $slide['afbeelding'];
             ?>
                 <?php if ($afbeelding):
                     $style = $aspectRatio ? 'aspect-ratio:' . esc_attr($aspectRatio) . ';' : '';
+                    // Live bewerken: klik op een foto om hem te vervangen
+                    $attrs = mkbase_edit_attrs("slides_{$i}_afbeelding", 'afbeelding');
                 ?>
                     <div class="image-slider__item swiper-slide" <?php echo $style ? 'style="' . $style . '"' : ''; ?>>
                         <?php if ($lightbox): ?>
                             <a class="image-slider__link" href="<?php echo esc_url($afbeelding['url']); ?>" data-mk-lightbox="<?php echo esc_attr($galleryId); ?>">
-                                <?php echo mkbase_image($afbeelding, $imageSize); ?>
+                                <?php echo mkbase_image($afbeelding, $imageSize, $attrs); ?>
                             </a>
                         <?php else: ?>
-                            <?php echo mkbase_image($afbeelding, $imageSize); ?>
+                            <?php echo mkbase_image($afbeelding, $imageSize, $attrs); ?>
                         <?php endif; ?>
                     </div>
                 <?php endif; ?>

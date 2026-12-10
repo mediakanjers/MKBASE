@@ -17,6 +17,17 @@
     require_once get_template_directory() . '/inc/acf/json.php';
     require_once get_template_directory() . '/inc/acf/register-blocks.php';
 
+    require_once get_template_directory() . '/inc/builder/acf.php';
+    require_once get_template_directory() . '/inc/builder/builder.php';
+    require_once get_template_directory() . '/inc/builder/velden.php';
+    require_once get_template_directory() . '/inc/builder/opslaan.php';
+    require_once get_template_directory() . '/inc/builder/formulier.php';
+    require_once get_template_directory() . '/inc/builder/live.php';
+    require_once get_template_directory() . '/inc/builder/site.php';
+    require_once get_template_directory() . '/inc/builder/rijen.php';
+    require_once get_template_directory() . '/inc/builder/vast.php';
+    require_once get_template_directory() . '/inc/builder/voorbeeld.php';
+
     require_once get_template_directory() . '/inc/migrations.php';
     require_once get_template_directory() . '/inc/notifications.php';
     require_once get_template_directory() . '/inc/openingstijden/data.php';

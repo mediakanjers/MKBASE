@@ -1,0 +1,35 @@
+/* Ruimte boven, onder, links en rechts van een blok of kolom (veldgroep Ruimte, Live bewerken).
+   Classes via mkbase_ruimte_klassen(); laadt alleen op pagina's waar ze gebruikt worden.
+   !important: wint van de padding die het blok zelf in het child theme heeft (bijv. data-padding).
+   De maten zijn aan te passen in het child theme met de variabelen hieronder. */
+:root {
+    --mk-ruimte-klein: 20px;
+    --mk-ruimte-normaal: 40px;
+    --mk-ruimte-groot: 64px;
+}
+@media (max-width: 768px) {
+    :root {
+        --mk-ruimte-normaal: 28px;
+        --mk-ruimte-groot: 40px;
+    }
+}
+
+.mk-ruimte-boven-geen    { padding-top: 0 !important; }
+.mk-ruimte-boven-klein   { padding-top: var(--mk-ruimte-klein) !important; }
+.mk-ruimte-boven-normaal { padding-top: var(--mk-ruimte-normaal) !important; }
+.mk-ruimte-boven-groot   { padding-top: var(--mk-ruimte-groot) !important; }
+
+.mk-ruimte-onder-geen    { padding-bottom: 0 !important; }
+.mk-ruimte-onder-klein   { padding-bottom: var(--mk-ruimte-klein) !important; }
+.mk-ruimte-onder-normaal { padding-bottom: var(--mk-ruimte-normaal) !important; }
+.mk-ruimte-onder-groot   { padding-bottom: var(--mk-ruimte-groot) !important; }
+
+.mk-ruimte-links-geen    { padding-left: 0 !important; }
+.mk-ruimte-links-klein   { padding-left: var(--mk-ruimte-klein) !important; }
+.mk-ruimte-links-normaal { padding-left: var(--mk-ruimte-normaal) !important; }
+.mk-ruimte-links-groot   { padding-left: var(--mk-ruimte-groot) !important; }
+
+.mk-ruimte-rechts-geen    { padding-right: 0 !important; }
+.mk-ruimte-rechts-klein   { padding-right: var(--mk-ruimte-klein) !important; }
+.mk-ruimte-rechts-normaal { padding-right: var(--mk-ruimte-normaal) !important; }
+.mk-ruimte-rechts-groot   { padding-right: var(--mk-ruimte-groot) !important; }

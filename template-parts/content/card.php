@@ -20,7 +20,7 @@
     // navigatie). Op de website blijft het gewoon een <a>.
     $card_tag = $is_preview ? 'div' : 'a';
 ?>
-<<?php echo $card_tag; ?><?php echo $is_preview ? '' : ' href="' . esc_url(get_permalink($id)) . '"'; ?> class="mk-loop__card">
+<<?php echo $card_tag; ?><?php echo $is_preview ? '' : ' href="' . esc_url(get_permalink($id)) . '"'; ?> class="mk-loop__card"<?php echo !empty($args['mk_bericht']) ? ' data-mk-bericht="' . (int) $id . '"' : ''; ?>>
     <?php if ($img): ?>
         <div class="mk-loop__image">
             <?php echo $img; ?>

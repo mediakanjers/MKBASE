@@ -24,7 +24,8 @@ mkbase/
 ├── CHANGELOG.md              ← bevat altijd de nieuwste (nog te releasen of net gereleasede) versie
 ├── changelog-archive/        ← eerdere releases, één bestand per versie, met releasedatum in de kop
 ├── mkbase-update.json        ← update-manifest op main — wordt automatisch bijgewerkt door de Action
-└── functions.php             ← definieert MKBASE_UPDATER_URL, laadt updater/updater.php
+├── functions.php             ← definieert MKBASE_UPDATER_URL, laadt updater/updater.php
+└── tests/builder/            ← browsertests van Live bewerken (node run.mjs; zie README daar) — niet in de zip
 ```
 
 ---
@@ -71,7 +72,7 @@ Het thema heeft een ingebouwde auto-updater (`updater/updater.php`) die `mkbase-
    - Klik **Publish release**
 
 5. **GitHub Action doet de rest automatisch:**
-   - Bouwt de thema-zip (geen build-stap nodig, mkbase heeft geen eigen SCSS/JS-compilatie) en voegt hem toe aan de Release. Niet in de zip: `.github/`, `bin/`, `.gitignore` en `DEVELOPMENT.md`. De handleiding Mobiel testen (`mobile-testing-guide.html`) staat buiten git (`.gitignore`) en alleen lokaal.
+   - Bouwt de thema-zip (geen build-stap nodig, mkbase heeft geen eigen SCSS/JS-compilatie) en voegt hem toe aan de Release. Niet in de zip: `.github/`, `bin/`, `tests/`, `.gitignore` en `DEVELOPMENT.md`. De handleiding Mobiel testen (`mobile-testing-guide.html`) staat buiten git (`.gitignore`) en alleen lokaal.
    - Werkt `mkbase-update.json` op `main` bij (nieuwe versie + download-URL).
    - Archiveert elke `CHANGELOG.md`-sectie naar `changelog-archive/v{versie}.md` met de releasedatum, en reset `CHANGELOG.md`.
 

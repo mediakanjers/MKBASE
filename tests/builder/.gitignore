@@ -1,0 +1,4 @@
+# Uitvoer van de browsertests
+*.json
+*.png
+chrome-*/

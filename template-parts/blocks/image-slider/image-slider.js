@@ -1,5 +1,7 @@
-document.addEventListener('DOMContentLoaded', function() {
-    document.querySelectorAll('.image-slider__track.swiper').forEach(function(el) {
+// Alle sliders binnen root starten (die nog niet draaien). Bij het laden van de pagina, en bij Live
+// bewerken als een blok opnieuw is opgebouwd (event mk:blok-vernieuwd, zie assets/js/builder.js).
+function mkImageSliderStart(root) {
+    root.querySelectorAll('.image-slider__track.swiper:not(.swiper-initialized)').forEach(function(el) {
         var slider       = el.closest('.image-slider');
         var itemsDesktop = parseInt(slider.dataset.itemsDesktop) || 3;
         var itemsTablet  = parseInt(slider.dataset.itemsTablet) || 2;
@@ -32,4 +34,9 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
     });
+}
+
+document.addEventListener('DOMContentLoaded', function() { mkImageSliderStart(document); });
+document.addEventListener('mk:blok-vernieuwd', function(e) {
+    if (e.detail && e.detail.element) mkImageSliderStart(e.detail.element.parentNode || document);
 });

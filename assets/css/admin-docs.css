@@ -80,6 +80,9 @@ body.mk-admin.mk-dark .mk-dev-tag { background: #2E1F5E; color: #C4B5FD; }
 .mk-docs__headtext { flex: 1 1 360px; }
 body.mk-admin .mk-docs__title { margin: 0 0 6px; padding: 0; font: 800 30px/1.2 var(--mk-font-head); letter-spacing: -0.5px; color: var(--mk-text); outline: none; }
 .mkbase-docs-intro { margin: 0; max-width: 640px; color: var(--mk-muted); font-size: 14.5px; line-height: 1.65; }
+/* Melding in een onderwerp (bijv. Live bewerken: betaversie) */
+.mkbase-docs-callout { max-width: 640px; margin: 14px 0 0; padding: 12px 16px; border: 1px solid #F2D9A8; border-radius: 10px; background: #FDF1DC; color: #5C3A00; font-size: 14px; line-height: 1.6; }
+.mkbase-docs-callout a { color: inherit; font-weight: 600; }
 body.mk-admin .mk-docs__head .mkbase-docs-settings-link { flex-shrink: 0; text-decoration: none; }
 
 /* Genummerde kaart met vragen */

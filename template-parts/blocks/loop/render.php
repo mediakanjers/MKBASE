@@ -39,6 +39,8 @@
                 'image_size' => $image_size,
                 'knop_tekst' => $toon_knop ? $knop_tekst : '',
                 'is_preview' => $is_preview,
+                // Live bewerken: welk bericht dit is (knop Niet tonen op de kaart)
+                'mk_bericht' => function_exists('mkbase_builder_render_staat') && !empty(mkbase_builder_render_staat()['actief']),
             ]);
         endforeach; ?>
     </div>

@@ -5,7 +5,8 @@
    ════════════════════════════════════════════════════════════ */
 
 /* ── Tokens ───────────────────────────────────────────────── */
-body.mk-admin {
+body.mk-admin,
+.mk-ui {
     --mk-bg: #F4F6FA;
     --mk-card: #FFFFFF;
     --mk-border: #E3E8EF;
@@ -114,7 +115,7 @@ body.mk-admin textarea:focus-visible,
 body.mk-admin select:focus-visible { outline-offset: 0; }
 
 /* ── Knoppen ──────────────────────────────────────────────── */
-body.mk-admin .mk-btn {
+:is(body.mk-admin, .mk-ui) .mk-btn {
     display: inline-flex;
     align-items: center;
     gap: 10px;
@@ -129,14 +130,14 @@ body.mk-admin .mk-btn {
     text-decoration: none;
     transition: background 0.15s;
 }
-body.mk-admin .mk-btn:hover { background: var(--mk-primary-hover); color: #fff; }
-body.mk-admin .mk-btn--secondary { background: var(--mk-card); color: var(--mk-text); border: 1px solid var(--mk-border); }
-body.mk-admin .mk-btn--secondary:hover { background: var(--mk-soft); color: var(--mk-text); }
-body.mk-admin .mk-btn--link { background: transparent; color: var(--mk-accent-text); padding: 0 12px; }
-body.mk-admin .mk-btn--link:hover { background: var(--mk-tint); color: var(--mk-accent-text); }
-body.mk-admin .mk-btn--danger { background: var(--mk-card); color: var(--mk-err); border: 1px solid var(--mk-border); }
-body.mk-admin .mk-btn--danger:hover { background: var(--mk-err-bg); color: var(--mk-err-text); }
-body.mk-admin .mk-btn kbd {
+:is(body.mk-admin, .mk-ui) .mk-btn:hover { background: var(--mk-primary-hover); color: #fff; }
+:is(body.mk-admin, .mk-ui) .mk-btn--secondary { background: var(--mk-card); color: var(--mk-text); border: 1px solid var(--mk-border); }
+:is(body.mk-admin, .mk-ui) .mk-btn--secondary:hover { background: var(--mk-soft); color: var(--mk-text); }
+:is(body.mk-admin, .mk-ui) .mk-btn--link { background: transparent; color: var(--mk-accent-text); padding: 0 12px; }
+:is(body.mk-admin, .mk-ui) .mk-btn--link:hover { background: var(--mk-tint); color: var(--mk-accent-text); }
+:is(body.mk-admin, .mk-ui) .mk-btn--danger { background: var(--mk-card); color: var(--mk-err); border: 1px solid var(--mk-border); }
+:is(body.mk-admin, .mk-ui) .mk-btn--danger:hover { background: var(--mk-err-bg); color: var(--mk-err-text); }
+:is(body.mk-admin, .mk-ui) .mk-btn kbd {
     padding: 3px 6px;
     border-radius: 6px;
     background: rgba(255, 255, 255, 0.18);
@@ -145,7 +146,7 @@ body.mk-admin .mk-btn kbd {
 }
 
 /* WordPress-knoppen binnen de MK-pagina's */
-body.mk-admin #wpbody .button {
+:is(body.mk-admin #wpbody, .mk-ui) .button {
     border-radius: 10px;
     font-family: var(--mk-font);
     font-weight: 600;
@@ -154,13 +155,13 @@ body.mk-admin #wpbody .button {
     background: var(--mk-card);
     color: var(--mk-text);
 }
-body.mk-admin #wpbody .button:hover { background: var(--mk-soft); border-color: var(--mk-input-border); color: var(--mk-text); }
-body.mk-admin #wpbody .button-primary { background: var(--mk-primary); border-color: var(--mk-primary); color: #fff; }
-body.mk-admin #wpbody .button-primary:hover { background: var(--mk-primary-hover); border-color: var(--mk-primary-hover); color: #fff; }
+:is(body.mk-admin #wpbody, .mk-ui) .button:hover { background: var(--mk-soft); border-color: var(--mk-input-border); color: var(--mk-text); }
+:is(body.mk-admin #wpbody, .mk-ui) .button-primary { background: var(--mk-primary); border-color: var(--mk-primary); color: #fff; }
+:is(body.mk-admin #wpbody, .mk-ui) .button-primary:hover { background: var(--mk-primary-hover); border-color: var(--mk-primary-hover); color: #fff; }
 
 /* Kleurkiezer: één doorlopende rand om kleurvlak en tekst (de algemene .button-regel hierboven
    gaf alleen het tekstdeel een rand). De kleur zelf zet WordPress inline als achtergrond. */
-body.mk-admin #wpbody .wp-picker-container .wp-color-result.button {
+:is(body.mk-admin #wpbody, .mk-ui) .wp-picker-container .wp-color-result.button {
     height: 36px;
     min-height: 36px;
     margin: 0 6px 0 0;
@@ -171,7 +172,7 @@ body.mk-admin #wpbody .wp-picker-container .wp-color-result.button {
     box-shadow: none;
     vertical-align: top;
 }
-body.mk-admin #wpbody .wp-picker-container .wp-color-result-text {
+:is(body.mk-admin #wpbody, .mk-ui) .wp-picker-container .wp-color-result-text {
     display: block;
     height: 100%;
     padding: 0 12px;
@@ -182,10 +183,10 @@ body.mk-admin #wpbody .wp-picker-container .wp-color-result-text {
     color: var(--mk-text);
     font: 600 12.5px/34px var(--mk-font);
 }
-body.mk-admin #wpbody .wp-picker-container .wp-color-result.button:hover .wp-color-result-text { background: var(--mk-soft); }
-body.mk-admin #wpbody .wp-picker-container .wp-color-result.button:focus-visible { outline: 2px solid var(--mk-focus); outline-offset: 2px; }
-body.mk-admin #wpbody .wp-picker-container input.wp-color-picker { height: 36px; min-height: 36px; border-radius: 10px; }
-body.mk-admin #wpbody .wp-picker-container .wp-picker-clear { min-height: 36px; }
+:is(body.mk-admin #wpbody, .mk-ui) .wp-picker-container .wp-color-result.button:hover .wp-color-result-text { background: var(--mk-soft); }
+:is(body.mk-admin #wpbody, .mk-ui) .wp-picker-container .wp-color-result.button:focus-visible { outline: 2px solid var(--mk-focus); outline-offset: 2px; }
+:is(body.mk-admin #wpbody, .mk-ui) .wp-picker-container input.wp-color-picker { height: 36px; min-height: 36px; border-radius: 10px; }
+:is(body.mk-admin #wpbody, .mk-ui) .wp-picker-container .wp-picker-clear { min-height: 36px; }
 
 /* ── MK-balk ──────────────────────────────────────────────── */
 .mk-bar {
@@ -513,25 +514,25 @@ body.mk-admin .postbox.acf-postbox.seamless { display: block; padding: 0; backgr
 }
 
 /* Velden */
-body.mk-admin .acf-fields { border: 0; }
-body.mk-admin .acf-fields > .acf-field { border-top: 0 !important; border-left: 0 !important; padding: 0 8px 16px; }
-body.mk-admin .acf-fields > .acf-field:first-child,
-body.mk-admin .acf-fields > .acf-field[data-width] { padding-top: 0; }
-body.mk-admin .acf-fields { margin: 0 -8px; }
-body.mk-admin .acf-field .acf-label { margin-bottom: 6px; }
-body.mk-admin .acf-field .acf-label label { font-size: 13px; font-weight: 600; color: var(--mk-text); }
-body.mk-admin .acf-field .acf-label .description,
-body.mk-admin .acf-field p.description { color: var(--mk-muted); font-size: 12.5px; line-height: 1.5; font-style: normal; }
-body.mk-admin .acf-required { color: var(--mk-err); }
+:is(body.mk-admin, .mk-ui) .acf-fields { border: 0; }
+:is(body.mk-admin, .mk-ui) .acf-fields > .acf-field { border-top: 0 !important; border-left: 0 !important; padding: 0 8px 16px; }
+:is(body.mk-admin, .mk-ui) .acf-fields > .acf-field:first-child,
+:is(body.mk-admin, .mk-ui) .acf-fields > .acf-field[data-width] { padding-top: 0; }
+:is(body.mk-admin, .mk-ui) .acf-fields { margin: 0 -8px; }
+:is(body.mk-admin, .mk-ui) .acf-field .acf-label { margin-bottom: 6px; }
+:is(body.mk-admin, .mk-ui) .acf-field .acf-label label { font-size: 13px; font-weight: 600; color: var(--mk-text); }
+:is(body.mk-admin, .mk-ui) .acf-field .acf-label .description,
+:is(body.mk-admin, .mk-ui) .acf-field p.description { color: var(--mk-muted); font-size: 12.5px; line-height: 1.5; font-style: normal; }
+:is(body.mk-admin, .mk-ui) .acf-required { color: var(--mk-err); }
 
-body.mk-admin .acf-field input[type="text"],
-body.mk-admin .acf-field input[type="email"],
-body.mk-admin .acf-field input[type="url"],
-body.mk-admin .acf-field input[type="number"],
-body.mk-admin .acf-field input[type="password"],
-body.mk-admin .acf-field input[type="search"],
-body.mk-admin .acf-field textarea,
-body.mk-admin .acf-field select {
+:is(body.mk-admin, .mk-ui) .acf-field input[type="text"],
+:is(body.mk-admin, .mk-ui) .acf-field input[type="email"],
+:is(body.mk-admin, .mk-ui) .acf-field input[type="url"],
+:is(body.mk-admin, .mk-ui) .acf-field input[type="number"],
+:is(body.mk-admin, .mk-ui) .acf-field input[type="password"],
+:is(body.mk-admin, .mk-ui) .acf-field input[type="search"],
+:is(body.mk-admin, .mk-ui) .acf-field textarea,
+:is(body.mk-admin, .mk-ui) .acf-field select {
     min-height: 42px;
     padding: 8px 14px;
     border-radius: 10px;
@@ -541,21 +542,21 @@ body.mk-admin .acf-field select {
     font: 400 14px/1.5 var(--mk-font);
     box-shadow: none;
 }
-body.mk-admin .acf-field textarea { padding: 10px 14px; line-height: 1.6; }
-body.mk-admin .acf-field input:focus,
-body.mk-admin .acf-field textarea:focus,
-body.mk-admin .acf-field select:focus {
+:is(body.mk-admin, .mk-ui) .acf-field textarea { padding: 10px 14px; line-height: 1.6; }
+:is(body.mk-admin, .mk-ui) .acf-field input:focus,
+:is(body.mk-admin, .mk-ui) .acf-field textarea:focus,
+:is(body.mk-admin, .mk-ui) .acf-field select:focus {
     border-color: var(--mk-primary);
     box-shadow: 0 0 0 3px rgba(11, 111, 184, 0.15);
 }
-body.mk-admin .acf-field .acf-input-prepend,
-body.mk-admin .acf-field .acf-input-append { border-color: var(--mk-input-border); background: var(--mk-soft); color: var(--mk-muted); }
+:is(body.mk-admin, .mk-ui) .acf-field .acf-input-prepend,
+:is(body.mk-admin, .mk-ui) .acf-field .acf-input-append { border-color: var(--mk-input-border); background: var(--mk-soft); color: var(--mk-muted); }
 
 /* Code-velden (Geavanceerd) */
-body.mk-admin .acf-field-textarea[data-name^="in_de_head"] textarea,
-body.mk-admin .acf-field-textarea[data-name="direct_na_body"] textarea,
-body.mk-admin .acf-field-textarea[data-name="voor_de_sluitende_body"] textarea,
-body.mk-admin .acf-field-textarea[data-name="alleen_op_de_homepage"] textarea {
+:is(body.mk-admin, .mk-ui) .acf-field-textarea[data-name^="in_de_head"] textarea,
+:is(body.mk-admin, .mk-ui) .acf-field-textarea[data-name="direct_na_body"] textarea,
+:is(body.mk-admin, .mk-ui) .acf-field-textarea[data-name="voor_de_sluitende_body"] textarea,
+:is(body.mk-admin, .mk-ui) .acf-field-textarea[data-name="alleen_op_de_homepage"] textarea {
     background: #0B1220;
     color: #E6EDF7;
     border-color: #1F2A3D;
@@ -563,15 +564,15 @@ body.mk-admin .acf-field-textarea[data-name="alleen_op_de_homepage"] textarea {
 }
 
 /* Fout bij een veld */
-body.mk-admin .acf-field.acf-error input,
-body.mk-admin .acf-field.acf-error textarea,
-body.mk-admin .acf-field.acf-error select { border: 2px solid var(--mk-err); box-shadow: 0 0 0 3px rgba(200, 30, 58, 0.12); }
-body.mk-admin .acf-field .acf-notice.-error { background: transparent; border: 0; padding: 0; margin: 6px 0 0; color: var(--mk-err-text); font-weight: 600; font-size: 12.5px; }
-body.mk-admin .acf-field .acf-notice.-error p { margin: 0; }
-body.mk-admin .acf-error-message { border-radius: 12px; border-left-color: var(--mk-err); background: var(--mk-err-bg); color: var(--mk-err-text); }
+:is(body.mk-admin, .mk-ui) .acf-field.acf-error input,
+:is(body.mk-admin, .mk-ui) .acf-field.acf-error textarea,
+:is(body.mk-admin, .mk-ui) .acf-field.acf-error select { border: 2px solid var(--mk-err); box-shadow: 0 0 0 3px rgba(200, 30, 58, 0.12); }
+:is(body.mk-admin, .mk-ui) .acf-field .acf-notice.-error { background: transparent; border: 0; padding: 0; margin: 6px 0 0; color: var(--mk-err-text); font-weight: 600; font-size: 12.5px; }
+:is(body.mk-admin, .mk-ui) .acf-field .acf-notice.-error p { margin: 0; }
+:is(body.mk-admin, .mk-ui) .acf-error-message { border-radius: 12px; border-left-color: var(--mk-err); background: var(--mk-err-bg); color: var(--mk-err-text); }
 
 /* Schakelaar */
-body.mk-admin .acf-switch {
+:is(body.mk-admin, .mk-ui) .acf-switch {
     height: 26px;
     min-width: 44px;
     border-radius: 999px;
@@ -579,9 +580,9 @@ body.mk-admin .acf-switch {
     background: var(--mk-switch-off);
     box-shadow: none;
 }
-body.mk-admin .acf-switch .acf-switch-on,
-body.mk-admin .acf-switch .acf-switch-off { display: none; }
-body.mk-admin .acf-switch .acf-switch-slider {
+:is(body.mk-admin, .mk-ui) .acf-switch .acf-switch-on,
+:is(body.mk-admin, .mk-ui) .acf-switch .acf-switch-off { display: none; }
+:is(body.mk-admin, .mk-ui) .acf-switch .acf-switch-slider {
     top: 3px;
     bottom: 3px;
     left: 3px;
@@ -592,37 +593,37 @@ body.mk-admin .acf-switch .acf-switch-slider {
     background: #fff;
     box-shadow: 0 1px 2px rgba(15, 27, 45, 0.25);
 }
-body.mk-admin .acf-switch.-on { background: var(--mk-primary); }
-body.mk-admin .acf-switch.-on .acf-switch-slider { left: auto; right: 3px; }
-body.mk-admin .acf-switch.-focus { outline: 2px solid var(--mk-focus); outline-offset: 2px; }
+:is(body.mk-admin, .mk-ui) .acf-switch.-on { background: var(--mk-primary); }
+:is(body.mk-admin, .mk-ui) .acf-switch.-on .acf-switch-slider { left: auto; right: 3px; }
+:is(body.mk-admin, .mk-ui) .acf-switch.-focus { outline: 2px solid var(--mk-focus); outline-offset: 2px; }
 
 /* Afbeelding kiezen */
-body.mk-admin .acf-image-uploader .hide-if-value p,
-body.mk-admin .acf-file-uploader .hide-if-value p { margin: 0; color: var(--mk-muted); }
+:is(body.mk-admin, .mk-ui) .acf-image-uploader .hide-if-value p,
+:is(body.mk-admin, .mk-ui) .acf-file-uploader .hide-if-value p { margin: 0; color: var(--mk-muted); }
 
 /* Herhalende rijen en tabellen */
-body.mk-admin .acf-repeater .acf-table,
-body.mk-admin .acf-table { border-color: var(--mk-border); border-radius: 12px; border-collapse: separate; overflow: hidden; background: var(--mk-card); }
-body.mk-admin .acf-table > thead > tr > th { background: var(--mk-soft); color: var(--mk-muted); border-color: var(--mk-border); font-size: 12px; font-weight: 700; }
-body.mk-admin .acf-table > tbody > tr > td { border-color: var(--mk-line); }
-body.mk-admin .acf-repeater .acf-row-handle { background: var(--mk-soft); color: var(--mk-muted); border-color: var(--mk-line); }
-body.mk-admin .acf-repeater .acf-actions { margin-top: 10px; }
+:is(body.mk-admin, .mk-ui) .acf-repeater .acf-table,
+:is(body.mk-admin, .mk-ui) .acf-table { border-color: var(--mk-border); border-radius: 12px; border-collapse: separate; overflow: hidden; background: var(--mk-card); }
+:is(body.mk-admin, .mk-ui) .acf-table > thead > tr > th { background: var(--mk-soft); color: var(--mk-muted); border-color: var(--mk-border); font-size: 12px; font-weight: 700; }
+:is(body.mk-admin, .mk-ui) .acf-table > tbody > tr > td { border-color: var(--mk-line); }
+:is(body.mk-admin, .mk-ui) .acf-repeater .acf-row-handle { background: var(--mk-soft); color: var(--mk-muted); border-color: var(--mk-line); }
+:is(body.mk-admin, .mk-ui) .acf-repeater .acf-actions { margin-top: 10px; }
 
 /* Keuzeknoppen (button group) */
-body.mk-admin .acf-button-group label {
+:is(body.mk-admin, .mk-ui) .acf-button-group label {
     border-color: var(--mk-input-border);
     background: var(--mk-input);
     color: var(--mk-text);
     font-weight: 600;
 }
-body.mk-admin .acf-button-group label.selected { background: var(--mk-primary); border-color: var(--mk-primary); color: #fff; }
-body.mk-admin .acf-button-group label:first-child { border-radius: 10px 0 0 10px; }
-body.mk-admin .acf-button-group label:last-child { border-radius: 0 10px 10px 0; }
+:is(body.mk-admin, .mk-ui) .acf-button-group label.selected { background: var(--mk-primary); border-color: var(--mk-primary); color: #fff; }
+:is(body.mk-admin, .mk-ui) .acf-button-group label:first-child { border-radius: 10px 0 0 10px; }
+:is(body.mk-admin, .mk-ui) .acf-button-group label:last-child { border-radius: 0 10px 10px 0; }
 
 /* Tabs binnen een veldgroep */
-body.mk-admin .acf-tab-wrap { background: transparent; }
-body.mk-admin .acf-tab-wrap .acf-tab-group { border-bottom-color: var(--mk-border); padding: 0; }
-body.mk-admin .acf-tab-wrap .acf-tab-group li a {
+:is(body.mk-admin, .mk-ui) .acf-tab-wrap { background: transparent; }
+:is(body.mk-admin, .mk-ui) .acf-tab-wrap .acf-tab-group { border-bottom-color: var(--mk-border); padding: 0; }
+:is(body.mk-admin, .mk-ui) .acf-tab-wrap .acf-tab-group li a {
     background: transparent;
     border: 0;
     border-radius: 8px 8px 0 0;
@@ -630,7 +631,7 @@ body.mk-admin .acf-tab-wrap .acf-tab-group li a {
     font-weight: 600;
     padding: 10px 14px;
 }
-body.mk-admin .acf-tab-wrap .acf-tab-group li.active a { color: var(--mk-accent-text); box-shadow: inset 0 -2px 0 var(--mk-accent-text); background: transparent; }
+:is(body.mk-admin, .mk-ui) .acf-tab-wrap .acf-tab-group li.active a { color: var(--mk-accent-text); box-shadow: inset 0 -2px 0 var(--mk-accent-text); background: transparent; }
 
 /* ── Zoekveld en filterknoppen (Changelog, Documentatie) ──── */
 .mk-search { position: relative; display: block; }
@@ -780,8 +781,8 @@ body.mk-admin .mk-bar__cancel[hidden] { display: none; }
 .mk-bar__notices b { font-weight: inherit; }
 
 /* ── Afbeelding kiezen ────────────────────────────────────── */
-body.mk-admin .acf-image-uploader { display: flex; flex-direction: column; align-items: stretch; }
-body.mk-admin .acf-image-uploader .image-wrap {
+:is(body.mk-admin, .mk-ui) .acf-image-uploader { display: flex; flex-direction: column; align-items: stretch; }
+:is(body.mk-admin, .mk-ui) .acf-image-uploader .image-wrap {
     max-width: none !important;
     height: 132px;
     box-sizing: border-box;
@@ -792,8 +793,8 @@ body.mk-admin .acf-image-uploader .image-wrap {
     align-items: center;
     justify-content: center;
 }
-body.mk-admin .acf-image-uploader.has-value .image-wrap { display: flex; }
-body.mk-admin .acf-image-uploader .image-wrap img {
+:is(body.mk-admin, .mk-ui) .acf-image-uploader.has-value .image-wrap { display: flex; }
+:is(body.mk-admin, .mk-ui) .acf-image-uploader .image-wrap img {
     display: block;
     width: auto !important;
     height: auto !important;
@@ -805,7 +806,7 @@ body.mk-admin .acf-image-uploader .image-wrap .acf-actions { display: none !impo
 body.mk-admin .acf-image-uploader .mk-img-tools { flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
 body.mk-admin .acf-image-uploader.has-value .mk-img-tools { display: flex; }
 body.mk-admin .acf-image-uploader .mk-img-meta { color: var(--mk-muted); font-size: 12.5px; }
-body.mk-admin .acf-image-uploader .hide-if-value p {
+:is(body.mk-admin, .mk-ui) .acf-image-uploader .hide-if-value p {
     height: 132px;
     box-sizing: border-box;
     margin: 0;
@@ -819,7 +820,7 @@ body.mk-admin .acf-image-uploader .hide-if-value p {
     color: var(--mk-muted);
     font-size: 12.5px;
 }
-body.mk-admin .acf-image-uploader .hide-if-value p::before {
+:is(body.mk-admin, .mk-ui) .acf-image-uploader .hide-if-value p::before {
     content: '';
     width: 22px;
     height: 22px;
@@ -827,8 +828,8 @@ body.mk-admin .acf-image-uploader .hide-if-value p::before {
     -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'/%3E%3Cpath d='m17 8-5-5-5 5'/%3E%3Cpath d='M12 3v12'/%3E%3C/svg%3E") center / contain no-repeat;
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'/%3E%3Cpath d='m17 8-5-5-5 5'/%3E%3Cpath d='M12 3v12'/%3E%3C/svg%3E") center / contain no-repeat;
 }
-body.mk-admin #wpbody .acf-image-uploader .hide-if-value .button { min-height: 32px; border-radius: 8px; }
-body.mk-admin .acf-field-image .acf-input > p.description { margin-top: 8px; }
+:is(body.mk-admin #wpbody, .mk-ui) .acf-image-uploader .hide-if-value .button { min-height: 32px; border-radius: 8px; }
+:is(body.mk-admin, .mk-ui) .acf-field-image .acf-input > p.description { margin-top: 8px; }
 
 /* ── Sociale media: elke rij een kaartje ──────────────────── */
 body.mk-admin .acf-field[data-name="socials"] > .acf-label { display: none; }
@@ -984,14 +985,14 @@ body.mk-admin #acf-group_mk_geavanceerd_editor .acf-field-select { display: bloc
 body.mk-admin #acf-group_mk_geavanceerd_editor .acf-field-select > .acf-label { margin-bottom: 6px; }
 
 /* Meerdere keuzes (select2): chips in de huisstijl */
-body.mk-admin .select2-container--default .select2-selection--multiple {
+:is(body.mk-admin, .mk-ui) .select2-container--default .select2-selection--multiple {
     min-height: 42px;
     padding: 4px 6px;
     border: 1px solid var(--mk-input-border);
     border-radius: 10px;
     background: var(--mk-input);
 }
-body.mk-admin .select2-container--default .select2-selection--multiple .select2-selection__choice {
+:is(body.mk-admin, .mk-ui) .select2-container--default .select2-selection--multiple .select2-selection__choice {
     margin: 3px;
     padding: 4px 10px;
     border: 0;
@@ -1001,16 +1002,16 @@ body.mk-admin .select2-container--default .select2-selection--multiple .select2-
     font-size: 12.5px;
     font-weight: 600;
 }
-body.mk-admin .select2-container--default .select2-selection--multiple .select2-selection__choice__remove { color: var(--mk-accent-text); border: 0; }
+:is(body.mk-admin, .mk-ui) .select2-container--default .select2-selection--multiple .select2-selection__choice__remove { color: var(--mk-accent-text); border: 0; }
 /* Het zoekveld binnen select2 is geen los invoerveld */
-body.mk-admin .acf-field .select2-search__field,
-body.mk-admin .acf-field .select2-search__field:focus { min-height: 0; height: 28px; margin: 3px; padding: 0 4px; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
-body.mk-admin .select2-container--default.select2-container--focus .select2-selection--multiple { border-color: var(--mk-primary); box-shadow: 0 0 0 3px rgba(11, 111, 184, 0.15); }
+:is(body.mk-admin, .mk-ui) .acf-field .select2-search__field,
+:is(body.mk-admin, .mk-ui) .acf-field .select2-search__field:focus { min-height: 0; height: 28px; margin: 3px; padding: 0 4px; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+:is(body.mk-admin, .mk-ui) .select2-container--default.select2-container--focus .select2-selection--multiple { border-color: var(--mk-primary); box-shadow: 0 0 0 3px rgba(11, 111, 184, 0.15); }
 
 /* ── Foutmelding onder het veld, met icoon ────────────────── */
-body.mk-admin .acf-field.acf-error > .acf-input { display: flex; flex-direction: column; }
-body.mk-admin .acf-field.acf-error > .acf-input > .acf-notice.-error { order: 2; display: flex; align-items: center; gap: 6px; }
-body.mk-admin .acf-field.acf-error > .acf-input > .acf-notice.-error::before {
+:is(body.mk-admin, .mk-ui) .acf-field.acf-error > .acf-input { display: flex; flex-direction: column; }
+:is(body.mk-admin, .mk-ui) .acf-field.acf-error > .acf-input > .acf-notice.-error { order: 2; display: flex; align-items: center; gap: 6px; }
+:is(body.mk-admin, .mk-ui) .acf-field.acf-error > .acf-input > .acf-notice.-error::before {
     content: '!';
     flex-shrink: 0;
     width: 14px;
@@ -1208,3 +1209,22 @@ body.mk-admin.mk-dark #wpfooter a { color: var(--mk-accent-text); }
 @media (prefers-reduced-motion: reduce) {
     .mk-toast { animation: none; }
 }
+
+/* ── Schakelaar als rij (bijv. Live bewerken op Website instellingen) ── */
+body.mk-admin .acf-fields > .acf-field.mk-schakel-rij { display: flex; align-items: center; gap: 20px; margin: 0 0 12px; padding: 14px 16px !important; border: 1px solid var(--mk-border); border-radius: 12px; background: var(--mk-soft); }
+body.mk-admin .acf-field.mk-schakel-rij .acf-label { flex: 1; min-width: 0; margin: 0; }
+body.mk-admin .acf-field.mk-schakel-rij .acf-label label { display: inline; font-size: 14px; }
+body.mk-admin .acf-field.mk-schakel-rij .acf-label p.description { margin: 4px 0 0; }
+body.mk-admin .acf-field.mk-schakel-rij .acf-input { flex: none; }
+
+/* Beta: oranje blok met feedback */
+body.mk-admin .acf-fields > .acf-field.mk-beta-veld { padding: 0 !important; }
+body.mk-admin .acf-field.mk-beta-veld > .acf-label { display: none; }
+.mk-beta-blok { display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px; border: 1px solid #F2D9A8; border-radius: 12px; background: #FDF1DC; color: #5C3A00; }
+.mk-beta-blok__label { flex: none; margin-top: 1px; padding: 3px 8px; border-radius: 6px; background: #F5C26B; color: #5C3A00; font-size: 11px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
+.mk-beta-blok__tekst strong { display: block; font-size: 14px; color: #3F2800; }
+.mk-beta-blok__tekst p { margin: 4px 0 0; font-size: 13px; line-height: 1.55; }
+.mk-beta-blok__acties { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 10px !important; }
+.mk-beta-blok__acties .mk-btn { min-height: 34px; padding: 0 14px; font-size: 13px; }
+.mk-beta-blok__acties .mk-btn { background: #FFFFFF; }
+.mk-beta-blok__acties span { color: #8A5A00; font-size: 12.5px; }
